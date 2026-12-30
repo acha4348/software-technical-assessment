@@ -1,191 +1,115 @@
 
 # Industrial Production Data Analysis
 
-### Software Technical Assessment — Angel Acha
-
-A modular Python application for industrial production data processing,
-quality validation, production analytics, and AI-based anomaly detection,
-with an interactive web dashboard for result visualization.
+**Software Technical Assessment — Angel Acha**
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue)
-![Machine Learning](https://img.shields.io/badge/ML-Local%20Outlier%20Factor-orange)
-![Testing](https://img.shields.io/badge/Testing-Pytest-green)
+![AI](https://img.shields.io/badge/ML-Local%20Outlier%20Factor-orange)
+![Tests](https://img.shields.io/badge/Tests-58%20passed-green)
 ![Deployment](https://img.shields.io/badge/Deployment-GitHub%20Pages-blue)
 
-## Project Links
+A Python-based solution for industrial data validation, production
+analytics, and AI-based anomaly detection, with an interactive web
+dashboard.
 
-- [GitHub Repository](https://github.com/acha4348/software-technical-assessment)
-- [Public Interactive Dashboard](https://acha4348.github.io/software-technical-assessment/)
+**[View Interactive Dashboard](https://acha4348.github.io/software-technical-assessment/)**
 
 ## 1. Problem Description
 
-Industrial production systems generate large amounts of operational data
-that can contain missing values, inconsistent measurements, duplicate
-records, and unusual production behavior.
+The objective is to process industrial production records, identify
+data quality issues, calculate production metrics, and present the
+results through structured reports.
 
-The objective of this project is to process a production dataset, identify
-data quality issues, calculate meaningful production metrics, and present
-the results in a structured and accessible format.
-
-The five required metrics are:
-
-1. Total number of input records.
-2. Average cycle time.
-3. Total defects.
-4. Production count by machine.
-5. Percentage of records containing at least one error.
-
-The solution also includes additional production analytics, an unsupervised
-machine learning model for anomaly detection, and an interactive web
-dashboard.
+The solution includes the five required metrics, additional production
+analytics, an unsupervised anomaly detection model, and a public
+interactive dashboard.
 
 ## 2. Solution Architecture
 
-The application follows a modular architecture based on separation of
-responsibilities.
+The project follows a modular architecture based on separation
+of responsibilities.
 
 ```mermaid
 flowchart TD
-    A[Input CSV Dataset] --> B[Data Loading and Normalization]
-    B --> C[Record Validation]
-    C --> D[Data Quality Analytics]
-    C --> E[Valid Production Records]
-    E --> F[Production Analytics]
-    B --> G[AI Feature Preparation]
-    G --> H[StandardScaler]
-    H --> I[Local Outlier Factor]
-    I --> J[Anomaly Classification and Summary]
-    D --> K[Structured JSON Report]
-    F --> K
-    J --> K
-    J --> L[Anomalies CSV]
-    M[Pytest] --> N[Test Report JSON]
-    K --> O[Interactive Web Dashboard]
-    L --> O
-    N --> O
-    O --> P[GitHub Pages]
+    A[CSV Dataset] --> B[Data Processing]
+    B --> C[Data Validation]
+    C --> D[Data Quality and Production Analytics]
+    B --> E[AI Anomaly Detection - LOF]
+    D --> F[JSON Report]
+    E --> F
+    E --> G[Anomalies CSV]
+    H[Pytest] --> I[Test Report JSON]
+    F --> J[Web Dashboard]
+    G --> J
+    I --> J
+    J --> K[GitHub Pages]
 ```
 
 ### Project Structure
 
 ```text
 software-technical-assessment/
-├── data/
-│   └── sample_data.csv
-├── docs/
-│   └── architecture.md
-├── output/
-│   ├── analysis_report.json
-│   ├── anomalies.csv
-│   └── test_report.json
+├── data/                  # Input dataset
+├── docs/                  # Architecture documentation
+├── output/                # Generated reports
 ├── src/
 │   ├── ai/
-│   │   ├── __init__.py
 │   │   └── anomaly_detection.py
-│   ├── analytics.py
-│   ├── main.py
 │   ├── processing.py
-│   └── reporting.py
-├── tests/
-│   ├── test_analytics.py
-│   ├── test_anomaly_detection.py
-│   ├── test_processing.py
-│   └── test_reporting.py
-├── dashboard.js
+│   ├── analytics.py
+│   ├── reporting.py
+│   └── main.py
+├── tests/                 # Automated tests
 ├── index.html
 ├── styles.css
-├── .gitignore
-├── README.md
-└── requirements.txt
+├── dashboard.js
+├── requirements.txt
+└── README.md
 ```
 
-### Main Components
+Data quality metrics use the complete dataset, while production
+metrics use only valid records. Average cycle time considers
+completed records with positive cycle times.
 
-| Component | Responsibility |
-|---|---|
-| processing.py | Data loading, normalization, and validation |
-| analytics.py | Production and data quality metrics |
-| anomaly_detection.py | Feature preparation, LOF model, and anomaly summaries |
-| reporting.py | Structured JSON report generation |
-| main.py | Application workflow orchestration |
-| tests/ | Automated software verification |
-| index.html | Dashboard structure |
-| styles.css | Responsive visual design |
-| dashboard.js | Data loading, charts, tables, and interactive filters |
-
-For additional technical details, see the
-[Architecture Documentation](docs/architecture.md).
+For more details, see the [Architecture Documentation](docs/architecture.md).
 
 ## 3. Technologies Used
 
-### Backend and Data Analysis
-
-- Python 3.11
-- Pandas
-- NumPy
-- JSON and CSV
-
-### Artificial Intelligence
-
-- Scikit-learn
-- Local Outlier Factor (LOF)
-- StandardScaler
-
-### Software Testing
-
-- Pytest
-- pytest-json-report
-
-### Web Visualization
-
-- HTML5
-- CSS3
-- JavaScript
-- Chart.js
-- PapaParse
-
-### Version Control and Deployment
-
-- Git
-- GitHub
-- GitHub Pages
+| Area | Technologies |
+|---|---|
+| Data Processing | Python, Pandas, NumPy |
+| Machine Learning | Scikit-learn, LOF, StandardScaler |
+| Testing | Pytest, pytest-json-report |
+| Reporting | JSON, CSV |
+| Frontend | HTML, CSS, JavaScript, Chart.js, PapaParse |
+| Version Control | Git, GitHub |
+| Deployment | GitHub Pages |
 
 ## 4. Installation Instructions
 
-### Prerequisites
-
-- Python 3.11
-- Git
-- A modern web browser
-- Internet access for dependency installation and CDN-hosted
-  JavaScript libraries
-
-Clone the repository:
+Requirements: Python 3.11, Git, and a modern web browser.
 
 ```bash
 git clone https://github.com/acha4348/software-technical-assessment.git
 cd software-technical-assessment
-```
-
-Create a virtual environment:
-
-```bash
 python -m venv .venv
 ```
 
-Activate the environment on Windows PowerShell:
+Activate the virtual environment:
+
+**Windows (PowerShell)**
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-On Linux or macOS:
+**Linux / macOS**
 
 ```bash
 source .venv/bin/activate
 ```
 
-Install the project dependencies:
+Install dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -193,76 +117,47 @@ python -m pip install -r requirements.txt
 
 ## 5. Run Instructions
 
-### Run the Production Analysis
-
-From the project root directory:
+### Execute Production Analysis
 
 ```bash
 python src/main.py
 ```
 
-The program:
-
-1. Loads the input CSV dataset.
-2. Normalizes and validates production records.
-3. Calculates data quality and production metrics.
-4. Performs AI-based anomaly detection.
-5. Displays analysis results in the console.
-6. Generates structured output files.
-
-Generated files:
-
-- output/analysis_report.json
-- output/anomalies.csv
-
-### Run Automated Tests
-
-```bash
-python -m pytest -v
-```
-
-Generate the structured test report:
+### Execute Automated Tests and Generate Report
 
 ```bash
 python -m pytest -v --json-report --json-report-file=output/test_report.json
 ```
 
-### Run the Web Dashboard Locally
-
-Start a local HTTP server from the project root:
+### Run Dashboard Locally
 
 ```bash
 python -m http.server 8000
 ```
 
-Open the following URL in a web browser:
+Open http://localhost:8000 in a web browser.
 
-http://localhost:8000
+Generated reports:
 
-The dashboard reads the generated JSON and CSV reports.
+- `output/analysis_report.json`
+- `output/anomalies.csv`
+- `output/test_report.json`
 
-### Public Deployment
+The public dashboard is hosted on GitHub Pages and does not
+require a Python installation.
 
-The dashboard is designed for static deployment using GitHub Pages.
-
-Public project page:
-
-https://acha4348.github.io/software-technical-assessment/
-
-The deployed dashboard does not require visitors to install Python
-or sign in when GitHub Pages is publicly accessible.
+[Open Public Dashboard](https://acha4348.github.io/software-technical-assessment/)
 
 ## 6. Sample Results
 
-The following results were obtained using the provided sample dataset.
-
-### Required Metrics
+### Required Production Metrics
 
 | Metric | Result |
 |---|---:|
 | Total input records | 2,500 |
 | Average cycle time | 60.74 seconds |
 | Total defects | 382 |
+| Total completed production | 2,201 |
 | Records with errors | 0.76% |
 
 ### Production Count by Machine
@@ -277,86 +172,26 @@ The following results were obtained using the provided sample dataset.
 | MC-006 | 269 |
 | MC-007 | 289 |
 | MC-008 | 282 |
-| Total | 2,201 |
 
 ### Data Quality
 
 | Metric | Result |
 |---|---:|
-| Total records | 2,500 |
 | Valid records | 2,481 |
 | Invalid records | 19 |
 | Valid data percentage | 99.24% |
-| Error percentage | 0.76% |
-
-### Validation Errors
-
-| Error Category | Records |
-|---|---:|
-| Invalid Timestamp | 2 |
-| Missing Machine ID | 2 |
-| Missing Product ID | 0 |
-| Invalid Cycle Time | 6 |
-| Invalid Defect Count | 2 |
-| Invalid Temperature | 5 |
-| Invalid Production Status | 0 |
-| Duplicate Record | 2 |
-
-Both rows involved in an exact duplicate are flagged during validation.
-The additional duplicate count is one.
-
-### Production Status
-
-| Status | Records |
-|---|---:|
-| Completed | 2,201 |
-| Rejected | 167 |
-| Downtime | 113 |
-| Total | 2,481 |
-
-### Completed Product Classification
-
-| Classification | Records |
-|---|---:|
-| Completed without defects | 2,135 |
-| Completed with defects | 66 |
-| Total | 2,201 |
-
-Production metrics are calculated exclusively using records without
-validation errors.
-
-Average cycle time considers completed production records with positive
-cycle times.
 
 ### AI Engineering Extension
 
-An unsupervised anomaly detection model was implemented using
-Local Outlier Factor (LOF).
+Local Outlier Factor (LOF) was selected after exploratory comparison
+with Isolation Forest.
 
-The model analyzes the following features:
+The model uses Cycle Time, Defect Count, and Temperature as features,
+with StandardScaler, 20 neighbors, and automatic contamination.
 
-- Cycle Time
-- Defect Count
-- Temperature
-
-Model configuration:
-
-| Parameter | Value |
-|---|---|
-| Algorithm | Local Outlier Factor |
-| Learning type | Unsupervised |
-| Feature scaling | StandardScaler |
-| Number of neighbors | 20 |
-| Contamination | Automatic |
-
-Unlike conventional production analytics, the anomaly detection model
-uses normalized Completed and Rejected records before validation-error
-filtering.
-
-This preserves extreme numerical values while excluding records with
+Completed and Rejected records are analyzed before validation-error
+filtering, preserving extreme numerical values while excluding
 missing feature values and downtime events.
-
-### Anomaly Detection Results
 
 | Metric | Result |
 |---|---:|
@@ -365,192 +200,68 @@ missing feature values and downtime events.
 | Detected anomalies | 33 |
 | Anomaly rate | 1.39% |
 | Critical anomalies | 6 |
-| High anomalies | 0 |
 | Moderate anomalies | 27 |
 
-The model identified all six previously known extreme numerical cases
-included in its input:
+The model identified all six known extreme numerical observations:
+two temperatures of 145°C, two negative cycle times, and two
+negative defect counts.
 
-- Two temperature measurements of 145 degrees Celsius.
-- Two negative cycle times of -5 seconds.
-- Two negative defect counts of -1.
+The remaining 27 detections require further investigation.
 
-These six observations also received the highest LOF scores in the
-reported experiment.
-
-The remaining detections represent statistically unusual observations
-that require further investigation.
-
-### Anomalies by Machine
-
-| Machine | Anomalies |
-|---|---:|
-| MC-001 | 2 |
-| MC-002 | 3 |
-| MC-003 | 4 |
-| MC-004 | 4 |
-| MC-005 | 1 |
-| MC-006 | 3 |
-| MC-007 | 3 |
-| MC-008 | 13 |
-| Total | 33 |
-
-### Model Selection
-
-Isolation Forest and Local Outlier Factor were evaluated during
-development.
-
-Local Outlier Factor was selected because, in the reported exploratory
-experiments, it identified the six known extreme numerical observations
-while producing fewer additional anomaly detections.
-
-This comparison was dataset-specific and does not establish that LOF
-is universally superior to Isolation Forest.
-
-### Interactive Dashboard
-
-The web dashboard provides:
-
-- Production and data quality indicators.
-- Interactive production charts.
-- Defect analysis by machine.
-- AI anomaly detection results.
-- Anomaly severity classification.
-- Anomaly filtering by machine, product, and severity.
-- Downloadable analysis reports.
-- Automated test execution results.
-- Individual test results and execution times.
+Detailed results, interactive charts, and anomaly filters are
+available in the [Web Dashboard](https://acha4348.github.io/software-technical-assessment/).
 
 ## 7. Tests Performed
 
 The project includes 58 automated tests using Pytest.
 
-The test suite covers:
+| Test Module | Scope |
+|---|---|
+| test_processing.py | Loading, cleaning, and validation |
+| test_analytics.py | Production and data quality metrics |
+| test_reporting.py | JSON report generation |
+| test_anomaly_detection.py | Feature preparation, anomaly detection, and summaries |
 
-### Data Processing
+**Latest verified execution: 58 passed, 0 failed — 100% pass rate.**
 
-- CSV loading.
-- Empty file handling.
-- Required column validation.
-- Data type normalization.
-- Missing value detection.
-- Invalid timestamps and identifiers.
-- Invalid cycle times and defect counts.
-- Temperature boundaries.
-- Production status validation.
-- Duplicate record detection.
-
-### Production Analytics
-
-- Record counts.
-- Data quality percentages.
-- Average cycle time.
-- Total defects.
-- Production and defects by machine.
-- Production status classification.
-- Duplicate counts.
-- Error counts by category.
-
-### Report Generation
-
-- JSON file creation.
-- Report content verification.
-- Automatic output directory creation.
-
-### AI Anomaly Detection
-
-- Feature selection.
-- Downtime exclusion.
-- Missing value exclusion.
-- Preservation of extreme numerical values.
-- Detection of a synthetic extreme observation.
-- Insufficient input handling.
-- Severity classification boundaries.
-- Record identification and result enrichment.
-- Anomaly summary calculations.
-
-### Latest Verified Test Result
-
-| Metric | Result |
-|---|---:|
-| Total tests | 58 |
-| Passed | 58 |
-| Failed | 0 |
-| Pass rate | 100% |
-
-The structured test report is available at:
-
-[Automated Test Report](output/test_report.json)
-
-The dashboard displays the results of the latest published test execution.
-
-A 100% test pass rate does not imply complete code coverage or perfect
-machine learning accuracy.
+Detailed test results are available in the dashboard and the
+[Automated Test Report](output/test_report.json).
 
 ## 8. Known Limitations
 
-- The application currently processes CSV files in batch mode rather
-  than receiving real-time industrial data.
-- The validation rules are based on project-defined assumptions.
-- The temperature validation range of 20 to 80 degrees Celsius is
-  not a verified industrial operating standard.
-- Production metrics exclude entire records containing validation
-  errors, which may discard otherwise usable measurements.
-- Both rows involved in exact duplicates are excluded from conventional
-  production analytics.
-- The anomaly detection model excludes downtime records and observations
-  with missing numerical features.
-- LOF is fitted and evaluated on the same dataset in the current
-  exploratory implementation.
-- The dataset does not contain independently verified anomaly labels.
-  Therefore, general predictive accuracy, precision, and recall
-  have not been established.
-- Statistical anomalies do not necessarily indicate equipment failures.
-- Anomaly severity thresholds are experimental and do not represent
-  physical risk or official industrial safety classifications.
-- GitHub Pages serves static files and does not execute Python or Pytest.
-- Dashboard results are updated when new reports are generated and
-  published to the repository.
-- The dashboard uses externally hosted JavaScript libraries.
-- The automated test suite covers the Python components. Browser-level
-  automated testing and formal code coverage measurement are not
-  currently implemented.
+- The application processes CSV files in batch mode, not real-time data.
+- Validation rules and severity thresholds are project-defined assumptions.
+- Both rows involved in exact duplicates are excluded from production metrics.
+- Excluding invalid records may discard otherwise usable measurements.
+- The AI model excludes downtime and missing numerical features.
+- LOF is evaluated on the same dataset used for fitting.
+- Predictive accuracy has not been established using independently
+  labeled anomalies.
+- Statistical anomalies do not necessarily represent equipment failures.
+- GitHub Pages displays the latest published reports and does not
+  execute Python or Pytest.
+- Browser-level automated testing and formal code coverage measurement
+  are not implemented.
 
 ## 9. AI Tools Used
 
-AI assistance was used during the development of this assessment.
-
 ### OpenAI ChatGPT
 
-ChatGPT was used for:
+ChatGPT was used as a development assistant for:
 
-- Discussing and designing the modular solution architecture.
-- Assisting with Python implementation and code generation.
-- Reviewing data validation rules and analytics calculations.
-- Generating and improving automated test cases.
-- Troubleshooting Python, Pytest, and Git-related errors.
-- Explaining Local Outlier Factor.
-- Assisting with anomaly detection model implementation.
-- Comparing experimental anomaly detection results.
-- Generating HTML, CSS, and JavaScript dashboard code.
-- Assisting with technical documentation and README preparation.
+- Architecture design and technical guidance.
+- Code generation, review, and troubleshooting.
+- Automated test development.
+- Exploration and comparison of anomaly detection algorithms.
+- Web dashboard implementation.
+- Technical documentation.
 
-AI-generated suggestions were reviewed, adapted, and executed locally
-during development.
-
-Implementation decisions included selecting validation rules, defining
-metric calculation criteria, comparing anomaly detection approaches,
-and verifying generated reports.
-
-The developer remains responsible for the submitted implementation,
-its behavior, and the interpretation of its results.
+AI-generated suggestions were reviewed, adapted, and tested locally.
+The author remains responsible for the final implementation,
+technical decisions, and validation of results.
 
 ## Author
 
-**Angel Acha**
+**Angel Acha** — Computer Engineer
 
-Computer Engineer
-
-Software Technical Assessment
-
-Industrial Production Data Analysis — Software Engineering & AI Engineering
+Software Technical Assessment | Software Engineering & AI Engineering
