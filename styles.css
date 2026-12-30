@@ -1,0 +1,401 @@
+
+:root {
+    --background: #f5f7fa;
+    --surface: #ffffff;
+    --text: #172b4d;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --blue: #2563eb;
+    --green: #15803d;
+    --red: #dc2626;
+    --orange: #d97706;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 250px;
+    background: white;
+    border-right: 1px solid var(--border);
+    padding: 25px 18px;
+    overflow-y: auto;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 28px;
+}
+
+.brand-icon {
+    display: grid;
+    place-items: center;
+    background: var(--blue);
+    color: white;
+    border-radius: 10px;
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.brand strong {
+    display: block;
+    font-size: 16px;
+}
+
+.brand small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.nav-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin: 25px 10px 12px;
+}
+
+nav a {
+    display: block;
+    padding: 12px 10px;
+    border-radius: 7px;
+    color: #475569;
+    text-decoration: none;
+    margin-bottom: 3px;
+}
+
+nav a:hover {
+    background: #eff6ff;
+    color: var(--blue);
+}
+
+.sidebar-footer {
+    margin-top: 45px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+    padding: 12px;
+}
+
+main {
+    margin-left: 250px;
+    padding: 32px;
+    max-width: 1900px;
+}
+
+.page-header {
+    padding: 10px 0 25px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue);
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 34px;
+    margin: 10px 0;
+    letter-spacing: -1px;
+}
+
+h2 {
+    font-size: 23px;
+    margin: 0 0 16px;
+}
+
+h3 {
+    font-size: 16px;
+    margin: 0 0 20px;
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.author {
+    display: inline-block;
+    margin-top: 8px;
+    color: #475569;
+    font-size: 13px;
+}
+
+section {
+    margin-bottom: 40px;
+    scroll-margin-top: 24px;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    margin: 0;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.metric {
+    background: white;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    border-top: 3px solid var(--blue);
+}
+
+.metric-label {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.metric-value {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+.metric.green {
+    border-top-color: var(--green);
+}
+
+.metric.red {
+    border-top-color: var(--red);
+}
+
+.metric.orange {
+    border-top-color: var(--orange);
+}
+
+.metric.green .metric-value {
+    color: var(--green);
+}
+
+.metric.red .metric-value {
+    color: var(--red);
+}
+
+.metric.orange .metric-value {
+    color: var(--orange);
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.chart {
+    position: relative;
+    height: 280px;
+}
+
+.progress-track {
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#quality-progress {
+    height: 100%;
+    background: var(--green);
+    border-radius: 20px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+th {
+    text-align: left;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 13px 12px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+.severity-critical {
+    color: var(--red);
+    font-weight: 700;
+}
+
+.severity-high {
+    color: var(--orange);
+    font-weight: 700;
+}
+
+.severity-moderate {
+    color: #a16207;
+    font-weight: 600;
+}
+
+.filters,
+.model-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+select {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: white;
+    color: var(--text);
+}
+
+.model-grid div {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 7px;
+}
+
+.model-grid span,
+.model-grid strong {
+    display: block;
+}
+
+.model-grid span {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+button {
+    background: var(--blue);
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    padding: 12px 18px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 10px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+}
+
+footer p {
+    margin: 8px 0;
+}
+
+#loading {
+    padding: 24px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+@media (max-width: 1000px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    main {
+        margin-left: 0;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 650px) {
+    .chart-grid,
+    .filters,
+    .model-grid {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .metric-value {
+        font-size: 24px;
+    }
+}
