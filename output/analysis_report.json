@@ -50,5 +50,33 @@
         "MC-006": 59,
         "MC-007": 40,
         "MC-008": 33
+    },
+    "ai_anomaly_detection": {
+        "model": "Local Outlier Factor",
+        "analyzed_records": 2380,
+        "normal_records": 2347,
+        "detected_anomalies": 33,
+        "anomaly_percentage": 1.39,
+        "anomalies_by_severity": {
+            "Moderate": 27,
+            "Critical": 6
+        },
+        "anomalies_by_machine": {
+            "MC-001": 2,
+            "MC-002": 3,
+            "MC-003": 4,
+            "MC-004": 4,
+            "MC-005": 1,
+            "MC-006": 3,
+            "MC-007": 3,
+            "MC-008": 13
+        },
+        "anomalies_by_product": {
+            "PRD-001": 7,
+            "PRD-002": 7,
+            "PRD-003": 7,
+            "PRD-004": 8,
+            "PRD-005": 4
+        }
     }
 }
