@@ -17,6 +17,7 @@
 <body>
 
     <aside class="sidebar">
+
         <div class="brand">
             <span class="brand-icon">AA</span>
             <div>
@@ -33,6 +34,7 @@
             <a href="#production">Production Analytics</a>
             <a href="#artificial-intelligence">AI Anomaly Detection</a>
             <a href="#investigation">Anomaly Investigation</a>
+            <a href="#testing">Software Quality & Testing</a>
         </nav>
 
         <div class="nav-label">RESOURCES</div>
@@ -41,190 +43,388 @@
             <a href="output/analysis_report.json" download>
                 Download JSON Report
             </a>
+
             <a href="output/anomalies.csv" download>
                 Download Anomalies CSV
             </a>
+
+            <a href="output/test_report.json" download>
+                Download Test Report
+            </a>
+
             <a href="https://github.com/acha4348/software-technical-assessment"
-               target="_blank" rel="noopener">
+               target="_blank" rel="noopener noreferrer">
                 GitHub Repository
             </a>
         </nav>
 
         <div class="sidebar-footer">
-            Python · Pandas · Scikit-learn
+            Python · Pandas · Scikit-learn · Pytest
             <br>
             HTML · CSS · JavaScript
         </div>
+
     </aside>
 
     <main>
 
         <header class="page-header">
-            <div class="eyebrow">INDUSTRIAL DATA ANALYSIS</div>
-            <h1>Production Dashboard</h1>
-            <p>Production Performance, Data Quality and Artificial Intelligence</p>
-            <span class="author">Angel Acha — Software Technical Assessment</span>
+
+            <div class="eyebrow">
+                SOFTWARE TECHNICAL ASSESSMENT
+            </div>
+
+            <h1>Industrial Production Dashboard</h1>
+
+            <p>
+                Production Performance, Data Quality,
+                Artificial Intelligence and Software Quality
+            </p>
+
+            <span class="author">
+                Angel Acha — Computer Engineer
+            </span>
+
         </header>
 
-        <div id="loading">Loading analysis reports...</div>
+        <div id="loading" role="status">
+            Loading analysis reports...
+        </div>
 
         <div id="dashboard" hidden>
 
+            <!-- OVERVIEW -->
+
             <section id="overview">
-                <h2>Overview</h2>
+
+                <div class="section-heading">
+                    <h2>Overview</h2>
+                    <p>Key performance indicators.</p>
+                </div>
+
                 <div class="metrics" id="overview-metrics"></div>
+
             </section>
 
+            <!-- DATA QUALITY -->
+
             <section id="quality">
+
                 <div class="section-heading">
                     <h2>Data Quality</h2>
-                    <p>Analysis of the complete input dataset.</p>
+                    <p>Validation of the complete input dataset.</p>
                 </div>
 
                 <div class="metrics" id="quality-metrics"></div>
 
-                <div class="panel">
+                <article class="panel">
+
                     <h3>Data Validation</h3>
+
                     <div class="progress-track">
                         <div id="quality-progress"></div>
                     </div>
+
                     <p id="quality-description"></p>
-                </div>
+
+                </article>
 
                 <div class="chart-grid">
+
                     <article class="panel">
+
                         <h3>Errors by Category</h3>
+
                         <div class="chart">
                             <canvas id="errors-chart"></canvas>
                         </div>
+
                     </article>
 
                     <article class="panel">
+
                         <h3>Validation Summary</h3>
+
                         <div id="errors-table"></div>
+
                     </article>
+
                 </div>
 
                 <div class="metrics" id="duplicate-metrics"></div>
+
+                <p class="section-note">
+                    Both rows involved in an exact duplicate are flagged
+                    during validation. Additional duplicate records count
+                    only the extra copies.
+                </p>
+
             </section>
 
+            <!-- PRODUCTION ANALYTICS -->
+
             <section id="production">
+
                 <div class="section-heading">
+
                     <h2>Production Analytics</h2>
-                    <p>Production metrics are calculated using valid records only.</p>
+
+                    <p>
+                        Production metrics are calculated using
+                        valid records only.
+                    </p>
+
                 </div>
 
                 <div class="metrics" id="production-metrics"></div>
+
+                <p class="section-note">
+                    Average cycle time considers completed records
+                    with positive cycle times.
+                </p>
+
+                <h3>Production Status</h3>
+
                 <div class="metrics" id="status-metrics"></div>
 
                 <div class="chart-grid">
+
                     <article class="panel">
-                        <h3>Production Status</h3>
+
+                        <h3>Production Status Distribution</h3>
+
                         <div class="chart">
                             <canvas id="status-chart"></canvas>
                         </div>
+
                     </article>
 
                     <article class="panel">
+
                         <h3>Completed Product Classification</h3>
+
                         <div class="chart">
                             <canvas id="classification-chart"></canvas>
                         </div>
+
                     </article>
 
+                </div>
+
+                <div class="metrics" id="classification-metrics"></div>
+
+                <div class="chart-grid">
+
                     <article class="panel">
+
                         <h3>Production by Machine</h3>
+
                         <div class="chart">
                             <canvas id="production-chart"></canvas>
                         </div>
+
                     </article>
 
                     <article class="panel">
+
                         <h3>Defects by Machine</h3>
+
                         <div class="chart">
                             <canvas id="defects-chart"></canvas>
                         </div>
+
                     </article>
+
                 </div>
 
                 <article class="panel">
+
                     <h3>Machine Performance Summary</h3>
+
                     <div id="machine-table"></div>
+
                 </article>
+
             </section>
 
+            <!-- AI ANOMALY DETECTION -->
+
             <section id="artificial-intelligence">
+
                 <div class="section-heading">
+
                     <h2>AI Anomaly Detection</h2>
-                    <p>Unsupervised Machine Learning — Local Outlier Factor</p>
+
+                    <p>
+                        Unsupervised Machine Learning —
+                        Local Outlier Factor
+                    </p>
+
                 </div>
 
                 <div class="metrics" id="ai-metrics"></div>
+
+                <h3>Anomalies by Severity</h3>
+
                 <div class="metrics" id="severity-metrics"></div>
 
                 <div class="chart-grid">
+
                     <article class="panel">
+
                         <h3>Anomalies by Machine</h3>
+
                         <div class="chart">
                             <canvas id="anomaly-machine-chart"></canvas>
                         </div>
+
                     </article>
 
                     <article class="panel">
+
                         <h3>Anomalies by Product</h3>
+
                         <div class="chart">
                             <canvas id="anomaly-product-chart"></canvas>
                         </div>
+
                     </article>
+
                 </div>
 
                 <article class="panel">
+
                     <h3>Anomaly Score Distribution</h3>
-                    <div class="chart">
+
+                    <p>
+                        Higher LOF scores indicate more statistically
+                        unusual observations.
+                    </p>
+
+                    <div class="chart chart-large">
                         <canvas id="score-chart"></canvas>
                     </div>
+
                 </article>
 
                 <article class="panel">
+
                     <h3>Critical Anomalies</h3>
+
                     <div id="critical-table"></div>
+
                 </article>
 
-                <article class="panel model-info">
-                    <h3>Model Configuration</h3>
+                <article class="panel">
+
+                    <h3>Machine Learning Model Configuration</h3>
 
                     <div class="model-grid">
-                        <div><span>Algorithm</span><strong>Local Outlier Factor</strong></div>
-                        <div><span>Learning Type</span><strong>Unsupervised</strong></div>
-                        <div><span>Preprocessing</span><strong>StandardScaler</strong></div>
-                        <div><span>Neighbors</span><strong>20</strong></div>
-                        <div><span>Contamination</span><strong>Automatic</strong></div>
-                        <div><span>Features</span><strong>Cycle Time, Defects, Temperature</strong></div>
+
+                        <div>
+                            <span>Algorithm</span>
+                            <strong>Local Outlier Factor</strong>
+                        </div>
+
+                        <div>
+                            <span>Learning Type</span>
+                            <strong>Unsupervised</strong>
+                        </div>
+
+                        <div>
+                            <span>Preprocessing</span>
+                            <strong>StandardScaler</strong>
+                        </div>
+
+                        <div>
+                            <span>Number of Neighbors</span>
+                            <strong>20</strong>
+                        </div>
+
+                        <div>
+                            <span>Contamination</span>
+                            <strong>Automatic</strong>
+                        </div>
+
+                        <div>
+                            <span>Features</span>
+                            <strong>Cycle Time, Defects, Temperature</strong>
+                        </div>
+
                     </div>
 
                     <p>
                         Completed and Rejected records are analyzed before
                         validation-error filtering. Missing feature values
-                        are excluded.
+                        are excluded, while extreme numerical values
+                        are preserved.
                     </p>
 
-                    <p>
+                    <h3>Severity Classification</h3>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>LOF Score</th>
+                                    <th>Classification</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>≤ 1.5</td>
+                                    <td>Normal</td>
+                                </tr>
+                                <tr>
+                                    <td>Above 1.5 and below 3</td>
+                                    <td class="severity-moderate">Moderate</td>
+                                </tr>
+                                <tr>
+                                    <td>3 to below 5</td>
+                                    <td class="severity-high">High</td>
+                                </tr>
+                                <tr>
+                                    <td>5 or above</td>
+                                    <td class="severity-critical">Critical</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p class="section-note">
                         Severity thresholds are project-defined statistical
-                        categories, not confirmed equipment failures or
-                        industrial safety limits.
+                        categories. They do not represent confirmed equipment
+                        failures or official industrial safety limits.
                     </p>
+
                 </article>
+
             </section>
 
+            <!-- ANOMALY INVESTIGATION -->
+
             <section id="investigation">
+
                 <div class="section-heading">
+
                     <h2>Anomaly Investigation</h2>
-                    <p>Explore individual observations identified by the model.</p>
+
+                    <p>
+                        Explore individual observations identified
+                        by the machine learning model.
+                    </p>
+
                 </div>
 
                 <article class="panel">
 
                     <div class="filters">
+
                         <label>
                             Severity
                             <select id="severity-filter"></select>
@@ -239,24 +439,131 @@
                             Product
                             <select id="product-filter"></select>
                         </label>
+
                     </div>
 
                     <p id="filtered-count"></p>
+
                     <div id="anomaly-table"></div>
 
-                    <button id="download-filtered">
-                        Download Filtered Results
-                    </button>
+                    <div class="button-group">
+
+                        <button id="reset-filters" class="secondary-button">
+                            Reset Filters
+                        </button>
+
+                        <button id="download-filtered">
+                            Download Filtered Results
+                        </button>
+
+                    </div>
 
                 </article>
+
+            </section>
+
+            <!-- SOFTWARE QUALITY AND TESTING -->
+
+            <section id="testing">
+
+                <div class="section-heading">
+
+                    <h2>Software Quality & Testing</h2>
+
+                    <p>
+                        Automated software verification using Pytest.
+                    </p>
+
+                </div>
+
+                <div id="testing-status" role="status">
+                    Loading automated test results...
+                </div>
+
+                <div class="metrics" id="testing-metrics"></div>
+
+                <article class="panel">
+
+                    <h3>Test Execution Results</h3>
+
+                    <div class="progress-track">
+                        <div id="testing-progress"></div>
+                    </div>
+
+                    <p id="testing-description"></p>
+
+                    <p id="testing-timestamp"></p>
+
+                </article>
+
+                <div class="chart-grid">
+
+                    <article class="panel">
+
+                        <h3>Test Results Distribution</h3>
+
+                        <div class="chart">
+                            <canvas id="testing-chart"></canvas>
+                        </div>
+
+                    </article>
+
+                    <article class="panel">
+
+                        <h3>Automated Tests by Module</h3>
+
+                        <div class="chart">
+                            <canvas id="testing-module-chart"></canvas>
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <article class="panel">
+
+                    <h3>Test Suite Summary</h3>
+
+                    <div id="testing-table"></div>
+
+                </article>
+
+                <article class="panel">
+
+                    <details>
+
+                        <summary>View Individual Test Results</summary>
+
+                        <div id="individual-tests-table"></div>
+
+                    </details>
+
+                </article>
+
+                <p class="section-note">
+                    Test results verify software functionality.
+                    The pass rate does not represent code coverage
+                    or machine learning model accuracy.
+                    Results correspond to the last published test execution.
+                </p>
+
             </section>
 
         </div>
 
         <footer>
+
             <strong>Angel Acha</strong>
-            <p>Software Technical Assessment · Industrial Production Data Analysis</p>
-            <small>Software Engineering & Artificial Intelligence</small>
+
+            <p>
+                Software Technical Assessment |
+                Industrial Production Data Analysis
+            </p>
+
+            <small>
+                Software Engineering & Artificial Intelligence
+            </small>
+
         </footer>
 
     </main>
