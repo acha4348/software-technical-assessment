@@ -419,22 +419,6 @@ that would otherwise be excluded from conventional production metrics.
 A static frontend was selected to provide a lightweight public
 visualization without requiring a backend hosting service.
 
-## 12. Future Improvements
-
-Potential improvements include:
-
-- REST API using FastAPI.
-- Automated report generation using GitHub Actions.
-- Real-time production data ingestion.
-- Database integration.
-- Historical trend analysis.
-- Machine-specific anomaly detection models.
-- Model evaluation using independently labeled anomalies.
-- Browser-level automated testing.
-- Formal code coverage measurement.
-
-These improvements are outside the current implementation scope.
-
 ## Author
 
 Angel Acha
