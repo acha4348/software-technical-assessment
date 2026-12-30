@@ -3,186 +3,440 @@
 
 ## 1. Overview
 
-The Industrial Production Data Analysis project is a Python-based application designed to process, validate, and analyze industrial production data.
+The Industrial Production Data Analysis application processes industrial
+production records, validates data quality, calculates production metrics,
+detects statistical anomalies, and presents results through an interactive
+web dashboard.
 
-The system follows a modular architecture, separating data processing, analytics, report generation, and application execution.
+The architecture separates data processing, analytics, machine learning,
+report generation, automated testing, and presentation.
 
-This separation improves maintainability, testability, and code reusability.
+This modular design improves maintainability, testability, and reusability.
 
-## 2. Architecture Components
+## 2. Architecture Layers
 
-The application is divided into four main modules.
+```mermaid
+flowchart TD
+    A[CSV Input] --> B[Processing Layer]
+    B --> C[Validation Layer]
+    C --> D[Data Quality Analytics]
+    C --> E[Production Analytics]
+    B --> F[Machine Learning Layer]
+    D --> G[Reporting Layer]
+    E --> G
+    F --> G
+    H[Automated Testing] --> I[Test Report]
+    G --> J[JSON and CSV Reports]
+    I --> K[Presentation Layer]
+    J --> K
+    K --> L[GitHub Pages]
+```
 
-### 2.1 Processing Module (`processing.py`)
+## 3. Processing Layer
 
-Responsible for loading, preprocessing, and validating production records.
+### Module: src/processing.py
 
-Main responsibilities:
+Responsible for:
 
-- Load production data from CSV files.
-- Validate the required dataset columns.
-- Normalize data types and values.
-- Detect missing and invalid records.
-- Identify duplicate records.
-- Generate validation flags for each record.
+- Loading CSV datasets.
+- Validating required columns.
+- Normalizing text fields.
+- Converting timestamps.
+- Converting numerical values.
+- Identifying invalid and missing values.
+- Detecting duplicate records.
+- Assigning validation flags.
 
-The validation process does not delete records. Instead, it identifies records containing errors through validation flags.
+Data normalization does not remove extreme numerical observations.
 
-### 2.2 Analytics Module (`analytics.py`)
+Record validation identifies errors without deleting rows from the
+original dataset.
 
-Responsible for calculating data quality and production metrics.
-
-Main responsibilities:
-
-- Calculate total, valid, and invalid records.
-- Calculate data quality percentages.
-- Calculate average production cycle time.
-- Calculate total defects.
-- Analyze production status distribution.
-- Calculate completed products with and without defects.
-- Calculate production and defects by machine.
-- Summarize validation errors by category.
-
-Production metrics are calculated using only records that pass all validation rules.
-
-Data quality metrics use the complete validated dataset.
-
-### 2.3 Reporting Module (`reporting.py`)
-
-Responsible for exporting analysis results.
-
-Main responsibilities:
-
-- Receive analysis results as a Python dictionary.
-- Create the output directory when necessary.
-- Generate a structured JSON report.
-- Save the report using UTF-8 encoding.
-
-The generated report is stored in:
-
-`output/analysis_report.json`
-
-### 2.4 Main Module (`main.py`)
-
-Acts as the application entry point and coordinates the complete workflow.
-
-Main responsibilities:
-
-- Define the input dataset path.
-- Load and validate the dataset.
-- Execute preprocessing and record validation.
-- Separate valid and invalid records.
-- Calculate data quality and production metrics.
-- Build the final report structure.
-- Generate the JSON report.
-
-## 3. Data Processing Workflow
-
-The application follows this sequence:
-
-1. Load the CSV dataset.
-2. Validate the required columns.
-3. Clean and normalize the data.
-4. Validate individual records.
-5. Identify records containing errors.
-6. Separate valid and invalid records for analysis.
-7. Calculate data quality metrics using all records.
-8. Calculate production metrics using valid records only.
-9. Generate the JSON report.
-
-## 4. Data Validation Rules
-
-The current implementation applies the following validation rules:
+### Validation Rules
 
 | Field | Validation |
 |---|---|
-| Timestamp | Must contain a valid date and time. |
-| Machine ID | Must not be missing. |
-| Product ID | Must not be missing. |
-| Cycle Time | Must not be missing or negative. Zero is valid only for Downtime records. |
-| Defect Count | Must be a non-negative integer. |
-| Temperature | Must be between 20 and 80 °C, inclusive. |
-| Production Status | Must be Completed, Rejected, or Downtime. |
-| Duplicate Record | Exact duplicate records are identified. |
+| Timestamp | Must contain a valid date and time |
+| Machine ID | Must not be missing or empty |
+| Product ID | Must not be missing or empty |
+| Cycle Time | Must be non-negative; zero is accepted for Downtime |
+| Defect Count | Must be a non-negative integer |
+| Temperature | Must be within 20 to 80 degrees Celsius |
+| Production Status | Completed, Rejected, or Downtime |
+| Duplicate Record | Exact duplicate rows are flagged |
 
-The temperature range is a project-defined assumption and not an official industrial standard.
+The temperature range is a project-defined validation assumption.
 
-A record is considered invalid if at least one validation rule fails.
+A record is classified as invalid when at least one validation rule fails.
 
-Duplicate records are flagged for traceability rather than removed from the original dataset.
+Both rows involved in an exact duplicate are flagged for traceability.
 
-## 5. Data Analysis Strategy
+## 4. Analytics Layer
 
-The system separates data quality analysis from production analysis.
+### Module: src/analytics.py
 
-### Data Quality Analysis
-
-Uses the complete validated dataset to calculate:
+Responsible for calculating:
 
 - Total input records.
-- Valid and invalid records.
-- Valid and error percentages.
-- Errors by category.
-- Records involved in duplicates.
-- Additional duplicate records.
-
-### Production Analysis
-
-Uses only records without validation errors to calculate:
-
-- Average cycle time for completed production records.
+- Valid and invalid record counts.
+- Data quality percentages.
+- Average cycle time.
 - Total defects.
 - Production status distribution.
-- Completed products with and without defects.
-- Production count by machine.
-- Defects by machine.
+- Completed product classification.
+- Production and defects by machine.
+- Validation errors by category.
+- Additional duplicate records.
 
-This approach ensures that all production metrics use a consistent set of validated records.
+### Data Selection Strategy
 
-## 6. Testing Strategy
+Data quality metrics use the complete validated dataset.
 
-The project uses Pytest for automated testing.
+Production metrics use only records that pass all validation rules.
 
-Tests are organized by module:
+Average cycle time additionally considers only Completed records
+with positive cycle times.
 
-- `test_processing.py`: data loading, preprocessing, and validation.
-- `test_analytics.py`: data quality and production calculations.
-- `test_reporting.py`: JSON report generation and file creation.
+The error percentage is calculated as:
 
-Temporary directories are used when testing report generation to avoid modifying actual project outputs.
-
-Run the complete test suite with:
-
-```bash
-python -m pytest -v
+```text
+Error Percentage = Invalid Records / Total Input Records * 100
 ```
 
-## 7. Future Architecture Extensions
+This approach provides a consistent data population for production
+analytics while retaining invalid records for quality analysis.
 
-The architecture is designed to support additional capabilities without changing the responsibilities of the existing modules.
+## 5. Machine Learning Layer
 
-Planned extensions include:
+### Module: src/ai/anomaly_detection.py
 
-### AI Engineering
+Responsible for:
 
-A dedicated module for Machine Learning-based anomaly detection.
+- Selecting numerical features.
+- Preparing records for anomaly detection.
+- Standardizing numerical measurements.
+- Executing the Local Outlier Factor model.
+- Calculating anomaly scores.
+- Classifying statistical severity.
+- Recovering production identifiers.
+- Generating anomaly summary metrics.
 
-Potential responsibilities:
+### Feature Preparation
 
-- Prepare production data for model inference.
-- Detect unusual production patterns.
-- Evaluate anomaly detection results.
-- Expose anomaly information to the reporting workflow.
+The following numerical features are used:
 
-### Software Development
+- Cycle Time
+- Defect Count
+- Temperature
 
-A REST API using FastAPI to expose production analytics and anomaly detection results.
+Completed and Rejected records are selected before validation-error
+filtering.
 
-Potential capabilities:
+Downtime records and observations containing missing feature values
+are excluded.
 
-- Retrieve production metrics.
-- Query data quality information.
-- Access anomaly detection results.
-- Integrate the analysis system with external applications.
+Extreme numerical values are preserved intentionally so the model
+can evaluate their statistical unusualness.
 
-These extensions are planned and are not part of the current implementation.
+Original DataFrame indexes are retained to associate predictions with
+their corresponding production records.
+
+### Feature Scaling
+
+StandardScaler transforms each numerical feature using its mean and
+standard deviation.
+
+```text
+z = (x - mean) / standard deviation
+```
+
+Feature scaling is important because LOF uses distances between
+observations.
+
+Without scaling, variables with larger numerical ranges could
+disproportionately influence distance calculations.
+
+### Local Outlier Factor
+
+Local Outlier Factor is an unsupervised anomaly detection algorithm
+that compares the local density of an observation with the densities
+of its nearest neighbors.
+
+Observations with substantially lower local density than their
+neighbors receive higher outlier scores.
+
+The implementation uses Scikit-learn with the following configuration:
+
+- Number of neighbors: 20.
+- Contamination: auto.
+- Feature scaling: StandardScaler.
+
+The model returns:
+
+- 1: normal observation.
+- -1: anomalous observation.
+
+The negative outlier factor is converted into a positive LOF score
+for easier interpretation.
+
+Higher scores indicate greater statistical unusualness.
+
+### Model Selection
+
+Isolation Forest was evaluated as an initial anomaly detection approach.
+
+Local Outlier Factor was selected based on exploratory comparisons
+using the provided dataset.
+
+With automatic contamination, LOF identified the six known extreme
+numerical observations and produced fewer total detections than
+Isolation Forest in the reported experiments.
+
+This is an empirical observation for the current dataset rather than
+a general benchmark of model performance.
+
+### Severity Classification
+
+| LOF Score | Classification |
+|---|---|
+| Score <= 1.5 | Normal |
+| 1.5 < Score < 3 | Moderate |
+| 3 <= Score < 5 | High |
+| Score >= 5 | Critical |
+
+These thresholds are project-defined statistical categories.
+
+They are not official industrial safety limits and do not establish
+the physical severity of equipment failures.
+
+### Result Enrichment
+
+Detected observations are associated with:
+
+- Original record index.
+- Machine ID.
+- Product ID.
+- Timestamp.
+- Production Status.
+- Original numerical feature values.
+- Anomaly score.
+- Severity classification.
+
+This preserves traceability between machine learning results and
+individual production records.
+
+## 6. Reporting Layer
+
+### Module: src/reporting.py
+
+Responsible for exporting structured analysis results to JSON.
+
+The main application coordinates the generation of:
+
+```text
+output/
+├── analysis_report.json
+├── anomalies.csv
+└── test_report.json
+```
+
+### Analysis Report
+
+Contains:
+
+- Data quality metrics.
+- Production metrics.
+- Production status distribution.
+- Completed product classification.
+- Production and defects by machine.
+- AI anomaly detection summaries.
+
+### Anomalies CSV
+
+Contains individual detected anomalies, sorted by descending LOF score.
+
+This file supports investigation, filtering, and traceability.
+
+### Test Report
+
+Generated by Pytest using pytest-json-report.
+
+Contains structured test execution results, including individual
+test outcomes and execution times.
+
+## 7. Application Orchestration
+
+### Module: src/main.py
+
+Coordinates the complete analysis workflow.
+
+```mermaid
+flowchart TD
+    A[Load CSV] --> B[Validate Columns]
+    B --> C[Normalize Data]
+    C --> D[Validate Records]
+    D --> E[Calculate Data Quality Metrics]
+    D --> F[Select Valid Records]
+    F --> G[Calculate Production Metrics]
+    C --> H[Prepare AI Features]
+    H --> I[Scale Features]
+    I --> J[Execute LOF]
+    J --> K[Enrich Anomaly Results]
+    E --> L[Build Analysis Report]
+    G --> L
+    K --> L
+    K --> M[Export Anomalies CSV]
+    L --> N[Export JSON Report]
+    N --> O[Console Report]
+```
+
+The machine learning workflow intentionally receives normalized
+data before validation-error filtering.
+
+Conventional production analytics receives only valid records.
+
+## 8. Presentation Layer
+
+The dashboard is implemented using HTML, CSS, and JavaScript.
+
+### index.html
+
+Defines the structure of the dashboard, including:
+
+- Overview.
+- Data Quality.
+- Production Analytics.
+- AI Anomaly Detection.
+- Anomaly Investigation.
+- Software Quality and Testing.
+
+### styles.css
+
+Provides:
+
+- Light visual theme.
+- Responsive layout.
+- Metric cards.
+- Navigation.
+- Tables.
+- Severity indicators.
+
+### dashboard.js
+
+Responsible for:
+
+- Loading JSON and CSV reports using Fetch.
+- Rendering metric cards.
+- Generating charts with Chart.js.
+- Parsing CSV data with PapaParse.
+- Filtering anomaly records.
+- Exporting filtered anomaly results.
+- Displaying automated test summaries.
+
+The frontend does not duplicate the Python analytics or machine
+learning calculations.
+
+It consumes the structured reports generated by the backend workflow.
+
+## 9. Testing Architecture
+
+The project uses Pytest to verify individual software components.
+
+| Test Module | Responsibility |
+|---|---|
+| test_processing.py | Data processing and validation |
+| test_analytics.py | Analytics calculations |
+| test_reporting.py | JSON report generation |
+| test_anomaly_detection.py | Machine learning workflow |
+
+The latest verified execution completed 58 tests successfully.
+
+Testing techniques include:
+
+- Unit testing.
+- Fixtures.
+- Parameterized testing.
+- Boundary value testing.
+- Synthetic datasets.
+- Temporary file and directory testing.
+- Expected result assertions.
+
+The tests verify software behavior and selected anomaly detection
+scenarios.
+
+They do not establish general machine learning accuracy or complete
+code coverage.
+
+## 10. Deployment Architecture
+
+The web dashboard is designed for deployment using GitHub Pages.
+
+```mermaid
+flowchart LR
+    A[Python Analysis] --> C[Generated Reports]
+    B[Pytest] --> C
+    C --> D[Git Commit and Push]
+    D --> E[GitHub Repository]
+    E --> F[GitHub Pages]
+    F --> G[Web Browser]
+```
+
+GitHub Pages serves static HTML, CSS, JavaScript, JSON, and CSV files.
+
+Python execution and automated testing are performed locally.
+
+Updated reports must be committed and pushed to the repository
+before they become available on the deployed dashboard.
+
+The current architecture does not require a REST API, database,
+or persistent application server.
+
+## 11. Engineering Decisions
+
+### Separation of Responsibilities
+
+Independent modules are used for processing, analytics, machine
+learning, reporting, and visualization.
+
+### Data Traceability
+
+Original records are preserved and validation errors are explicitly
+identified.
+
+Machine learning predictions retain their original record indexes.
+
+### Consistent Production Metrics
+
+Production analytics excludes records containing validation errors.
+
+### Independent Anomaly Detection
+
+The machine learning workflow preserves extreme numerical values
+that would otherwise be excluded from conventional production metrics.
+
+### Static Web Deployment
+
+A static frontend was selected to provide a lightweight public
+visualization without requiring a backend hosting service.
+
+## 12. Future Improvements
+
+Potential improvements include:
+
+- REST API using FastAPI.
+- Automated report generation using GitHub Actions.
+- Real-time production data ingestion.
+- Database integration.
+- Historical trend analysis.
+- Machine-specific anomaly detection models.
+- Model evaluation using independently labeled anomalies.
+- Browser-level automated testing.
+- Formal code coverage measurement.
+
+These improvements are outside the current implementation scope.
+
+## Author
+
+Angel Acha
+
+Software Technical Assessment
