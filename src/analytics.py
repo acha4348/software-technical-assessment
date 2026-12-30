@@ -126,3 +126,42 @@ def calculate_error_percentage(data: pd.DataFrame) -> float:
 def calculate_errors_by_category(data: pd.DataFrame) -> dict:
     """Calculate the number of records flagged in each error category."""
     return data[ERROR_COLUMNS].sum().astype(int).to_dict()
+
+
+def calculate_production_status(data: pd.DataFrame) -> dict:
+    """Calculate the number of records for each production status."""
+    return data["Production Status"].value_counts().to_dict()
+
+
+def calculate_completed_without_defects(data: pd.DataFrame) -> int:
+    """Count completed products with zero recorded defects."""
+    valid_defects = (
+        data["Defect Count"].notna()
+        & (data["Defect Count"] >= 0)
+        & (data["Defect Count"] % 1 == 0)
+    )
+
+    completed_without_defects = (
+        (data["Production Status"] == "Completed")
+        & valid_defects
+        & (data["Defect Count"] == 0)
+    )
+
+    return int(completed_without_defects.sum())
+
+
+def calculate_completed_with_defects(data: pd.DataFrame) -> int:
+    """Count completed products with one or more recorded defects."""
+    valid_defects = (
+        data["Defect Count"].notna()
+        & (data["Defect Count"] >= 0)
+        & (data["Defect Count"] % 1 == 0)
+    )
+
+    completed_with_defects = (
+        (data["Production Status"] == "Completed")
+        & valid_defects
+        & (data["Defect Count"] > 0)
+    )
+
+    return int(completed_with_defects.sum())
