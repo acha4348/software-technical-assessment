@@ -1,0 +1,54 @@
+{
+    "data_quality": {
+        "total_records": 2500,
+        "valid_records": 2481,
+        "invalid_records": 19,
+        "valid_percentage": 99.24,
+        "error_percentage": 0.76,
+        "errors_by_category": {
+            "Invalid Timestamp": 2,
+            "Missing Machine ID": 2,
+            "Missing Product ID": 0,
+            "Invalid Cycle Time": 6,
+            "Invalid Defect Count": 2,
+            "Invalid Temperature": 5,
+            "Invalid Production Status": 0,
+            "Duplicate Record": 2
+        },
+        "rows_involved_in_duplicates": 2,
+        "additional_duplicate_records": 1
+    },
+    "production_metrics": {
+        "average_cycle_time_seconds": 60.74099500227169,
+        "total_defects": 382
+    },
+    "production_status": {
+        "Completed": 2201,
+        "Rejected": 167,
+        "Downtime": 113
+    },
+    "completed_product_classification": {
+        "without_defects": 2135,
+        "with_defects": 66
+    },
+    "production_by_machine": {
+        "MC-001": 266,
+        "MC-002": 277,
+        "MC-003": 271,
+        "MC-004": 270,
+        "MC-005": 277,
+        "MC-006": 269,
+        "MC-007": 289,
+        "MC-008": 282
+    },
+    "defects_by_machine": {
+        "MC-001": 45,
+        "MC-002": 56,
+        "MC-003": 50,
+        "MC-004": 47,
+        "MC-005": 52,
+        "MC-006": 59,
+        "MC-007": 40,
+        "MC-008": 33
+    }
+}

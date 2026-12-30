@@ -165,3 +165,39 @@ def calculate_completed_with_defects(data: pd.DataFrame) -> int:
     )
 
     return int(completed_with_defects.sum())
+
+def calculate_completed_with_invalid_defect_count(data: pd.DataFrame) -> int:
+    """Count completed records with invalid defect counts."""
+
+    invalid_defects = (
+        data["Defect Count"].isna()
+        | (data["Defect Count"] < 0)
+        | (data["Defect Count"] % 1 != 0)
+    )
+
+    completed_with_invalid_defects = (
+        (data["Production Status"] == "Completed")
+        & invalid_defects
+    )
+
+    return int(completed_with_invalid_defects.sum())
+
+def calculate_extra_duplicate_records(data: pd.DataFrame) -> int:
+    """Count additional copies of exact duplicate records."""
+
+    columns_to_compare = [
+        "Timestamp",
+        "Machine ID",
+        "Product ID",
+        "Cycle Time",
+        "Production Status",
+        "Defect Count",
+        "Temperature",
+    ]
+
+    return int(
+        data.duplicated(
+            subset=columns_to_compare,
+            keep="first"
+        ).sum()
+    )
