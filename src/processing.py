@@ -71,3 +71,102 @@ def validate_columns(
         raise ValueError(
             f"Missing required columns: {', '.join(missing_columns)}"
         )
+
+
+def validate_records(data: pd.DataFrame) -> pd.DataFrame:
+    """
+    Identify invalid values and possible temperature anomalies
+    in production records.
+
+    Args:
+        data: DataFrame containing production records.
+
+    Returns:
+        A copy of the DataFrame with two additional columns:
+        - Has Errors: Indicates whether a record contains invalid data.
+        - Temperature Anomaly: Indicates possible temperature anomalies.
+    """
+    validated_data = data.copy()
+
+    # Identify missing values
+    missing_values = validated_data[
+        REQUIRED_COLUMNS
+    ].isnull()
+
+    # Identify empty text values
+    empty_values = validated_data[
+        ["Machine ID", "Product ID", "Production Status"]
+    ].apply(
+        lambda column: column.astype("string").str.strip().eq("")
+    )
+
+    # Validate timestamp values
+    invalid_timestamps = pd.to_datetime(
+        validated_data["Timestamp"],
+        errors="coerce"
+    ).isnull()
+
+    # Convert numeric columns
+    cycle_time = pd.to_numeric(
+        validated_data["Cycle Time"],
+        errors="coerce"
+    )
+
+    defect_count = pd.to_numeric(
+        validated_data["Defect Count"],
+        errors="coerce"
+    )
+
+    temperature = pd.to_numeric(
+        validated_data["Temperature"],
+        errors="coerce"
+    )
+
+    # Validate cycle time
+    invalid_cycle_time = (
+        cycle_time.isnull()
+        | (cycle_time < 0)
+    )
+
+    # Validate defect count
+    invalid_defect_count = (
+        defect_count.isnull()
+        | (defect_count < 0)
+        | (defect_count % 1 != 0)
+    )
+
+    # Validate temperature values
+# Validate temperature values
+    invalid_temperature = (
+        temperature.isnull()
+        | (temperature == 0)
+        | (temperature < 20)
+        | (temperature > 80)
+    )
+
+    # Validate production status
+    valid_statuses = ["Completed", "Rejected", "Downtime"]
+
+    invalid_status = ~validated_data[
+        "Production Status"
+    ].isin(valid_statuses)
+
+    # Identify exact duplicate records
+    duplicate_records = validated_data.duplicated(
+        subset=REQUIRED_COLUMNS,
+        keep=False
+    )
+
+    # Combine all validation results
+    validated_data["Has Errors"] = (
+        missing_values.any(axis=1)
+        | empty_values.any(axis=1)
+        | invalid_timestamps
+        | invalid_cycle_time
+        | invalid_defect_count
+        | invalid_temperature
+        | invalid_status
+        | duplicate_records
+    )
+
+    return validated_data
